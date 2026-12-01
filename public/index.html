@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Best From Africa | Grassroots Football Talent</title>
+<meta name="description" content="Best From Africa discovers young football talents from the grassroots across Africa at an early age." />
+<style>
+  :root {
+    --red: #DB0007;
+    --red-dark: #A80005;
+    --red-soft: #FDECEC;
+    --ink: #1A1A1A;
+    --muted: #5C5C5C;
+    --bg: #FFFFFF;
+    --gold: #E9B949;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Geist", system-ui, sans-serif; color: var(--ink); background: var(--bg); line-height: 1.6; }
+  a { color: inherit; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+
+  header { position: sticky; top: 0; z-index: 10; background: rgba(255,255,255,.95); backdrop-filter: blur(6px); border-bottom: 1px solid #eee; }
+  .nav { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+  .logo { display: flex; align-items: center; gap: 10px; font-weight: 800; text-decoration: none; letter-spacing: -.01em; }
+  .badge { width: 34px; height: 34px; border-radius: 50%; background: var(--red); color: #fff; display: grid; place-items: center; font-size: 13px; font-weight: 800; }
+  .nav ul { display: none; list-style: none; gap: 28px; font-size: 15px; }
+  .nav ul a { text-decoration: none; color: var(--muted); }
+  .nav ul a:hover { color: var(--red); }
+  @media (min-width: 720px) { .nav ul { display: flex; } }
+
+  .btn { display: inline-flex; align-items: center; gap: 8px; background: var(--red); color: #fff; text-decoration: none; font-weight: 700; padding: 12px 22px; border-radius: 999px; transition: background .2s, transform .2s; }
+  .btn:hover { background: var(--red-dark); transform: translateY(-1px); }
+  .btn:focus-visible, a:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+  .btn.small { padding: 8px 16px; font-size: 14px; }
+  .btn.light { background: #fff; color: var(--red); }
+  .btn.light:hover { background: var(--red-soft); }
+
+  .hero { padding: 48px 0 64px; }
+  .hero-grid { display: grid; gap: 36px; align-items: center; }
+  @media (min-width: 860px) { .hero-grid { grid-template-columns: 1.05fr 1fr; } }
+  .eyebrow { display: inline-block; background: var(--red-soft); color: var(--red); font-weight: 700; font-size: 13px; padding: 6px 12px; border-radius: 999px; margin-bottom: 18px; }
+  h1 { font-size: clamp(2.3rem, 6vw, 3.8rem); line-height: 1.05; letter-spacing: -.03em; margin-bottom: 18px; text-wrap: balance; }
+  h1 span { color: var(--red); }
+  .lead { font-size: 1.15rem; color: var(--muted); max-width: 32rem; margin-bottom: 28px; }
+  .hero-img { width: 100%; aspect-ratio: 4/3; object-fit: cover; border-radius: 24px; box-shadow: 0 20px 40px -20px rgba(219,0,7,.45); }
+
+  section { padding: 64px 0; }
+  h2 { font-size: clamp(1.7rem, 4vw, 2.3rem); letter-spacing: -.02em; margin-bottom: 12px; text-wrap: balance; }
+  .sub { color: var(--muted); max-width: 36rem; margin-bottom: 36px; }
+
+  .cards { display: grid; gap: 20px; }
+  @media (min-width: 720px) { .cards { grid-template-columns: repeat(3, 1fr); } }
+  .card { border: 1px solid #eee; border-radius: 20px; padding: 26px; background: #fff; }
+  .num { width: 40px; height: 40px; border-radius: 12px; background: var(--red-soft); color: var(--red); font-weight: 800; display: grid; place-items: center; margin-bottom: 16px; }
+  .card h3 { font-size: 1.15rem; margin-bottom: 6px; }
+  .card p { color: var(--muted); font-size: .97rem; }
+
+  .meet { background: var(--red-soft); }
+  .meet-box { display: grid; gap: 24px; align-items: center; }
+  @media (min-width: 860px) { .meet-box { grid-template-columns: 1.2fr 1fr; } }
+  .date-card { background: #fff; border-radius: 24px; padding: 28px; text-align: center; border: 2px solid var(--red); }
+  .date-card .label { font-size: 13px; font-weight: 700; color: var(--red); text-transform: uppercase; letter-spacing: .08em; }
+  .date-card .big { font-size: 2rem; font-weight: 800; letter-spacing: -.02em; margin: 6px 0; }
+  .date-card .next { color: var(--muted); font-size: .95rem; }
+
+  .join { background: var(--red); color: #fff; border-radius: 28px; padding: 48px 28px; text-align: center; }
+  .join h2 { color: #fff; }
+  .join p { color: rgba(255,255,255,.88); max-width: 34rem; margin: 0 auto 28px; }
+
+  .season-bar { background: var(--ink); color: #fff; font-size: 14px; text-align: center; padding: 10px 20px; }
+  .season-bar strong { color: var(--gold); font-weight: 700; }
+  .season-bar a { color: #fff; font-weight: 600; text-underline-offset: 3px; }
+  .eyebrow.gold { background: #FFF6E0; color: #8A6400; margin-left: 6px; }
+  .star { display: inline-block; width: 10px; height: 10px; background: currentColor; clip-path: polygon(50% 0, 61% 38%, 100% 50%, 61% 62%, 50% 100%, 39% 62%, 0 50%, 39% 38%); margin-right: 6px; vertical-align: -1px; }
+
+  .festive { padding-top: 0; }
+  .festive-card { position: relative; overflow: hidden; border-radius: 28px; background: linear-gradient(135deg, var(--red-dark), var(--red)); color: #fff; padding: 44px 28px; display: grid; gap: 28px; }
+  @media (min-width: 860px) { .festive-card { grid-template-columns: 1.3fr 1fr; padding: 52px 48px; align-items: center; } }
+  .festive-card::before { content: ""; position: absolute; inset: 0; background-image: radial-gradient(rgba(255,255,255,.18) 1.2px, transparent 1.4px); background-size: 22px 22px; mask-image: linear-gradient(90deg, transparent 40%, #000); pointer-events: none; }
+  .festive-card > * { position: relative; }
+  .festive-card .tag { display: inline-flex; align-items: center; color: var(--gold); font-weight: 700; font-size: 13px; text-transform: uppercase; letter-spacing: .1em; margin-bottom: 12px; }
+  .festive-card h2 { color: #fff; }
+  .festive-card p { color: rgba(255,255,255,.9); max-width: 32rem; }
+  .festive-list { list-style: none; display: grid; gap: 12px; }
+  .festive-list li { background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.2); border-radius: 16px; padding: 14px 18px; }
+  .festive-list li b { display: block; color: #fff; }
+  .festive-list li span { color: rgba(255,255,255,.82); font-size: .93rem; }
+  .ribbon { display: inline-block; margin-top: 10px; background: var(--gold); color: var(--ink); font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px; }
+
+  body {
+    background-color: #FFFBF5;
+    background-image:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140'%3E%3Cg fill='none' stroke='%23DB0007' stroke-opacity='.10' stroke-width='1.4' stroke-linecap='round'%3E%3Cg transform='translate(30 34)'%3E%3Cpath d='M0-11V11M-9.5-5.5 9.5 5.5M-9.5 5.5 9.5-5.5M-3-8 0-5 3-8M-3 8 0 5 3 8'/%3E%3C/g%3E%3C/g%3E%3Cg fill='%23E9B949' fill-opacity='.35'%3E%3Cpath d='M104 92l2 6 6 2-6 2-2 6-2-6-6-2 6-2z'/%3E%3Ccircle cx='96' cy='26' r='1.8'/%3E%3Ccircle cx='22' cy='112' r='1.6'/%3E%3C/g%3E%3C/svg%3E");
+    background-size: 140px 140px;
+  }
+  .card, .date-card { box-shadow: 0 8px 24px -18px rgba(26,26,26,.35); }
+  .meet { background: rgba(253,236,236,.85); }
+  header { background: rgba(255,251,245,.94); }
+
+  .sparkles { position: fixed; inset: 0; pointer-events: none; z-index: 5; overflow: hidden; }
+  .sparkles::before, .sparkles::after {
+    content: ""; position: absolute; inset: -100% 0 0 0;
+    background-image:
+      radial-gradient(circle, rgba(233,185,73,.55) 1.6px, transparent 2.2px),
+      radial-gradient(circle, rgba(219,0,7,.28) 1.4px, transparent 2px),
+      radial-gradient(circle, rgba(233,185,73,.4) 1.2px, transparent 1.8px);
+    background-size: 210px 230px, 290px 270px, 170px 190px;
+    background-position: 20px 40px, 120px 10px, 70px 130px;
+    animation: drift 38s linear infinite;
+  }
+  .sparkles::after { background-size: 260px 300px, 340px 320px, 230px 250px; animation-duration: 55s; opacity: .7; }
+  @keyframes drift { to { transform: translateY(50%); } }
+  @media (prefers-reduced-motion: reduce) { .sparkles::before, .sparkles::after { animation: none; } }
+
+  .lights { position: relative; height: 34px; overflow: hidden; }
+  .lights::before { content: ""; position: absolute; left: -5%; right: -5%; top: -22px; height: 40px; border-bottom: 1.5px solid rgba(26,26,26,.35); border-radius: 0 0 50% 50% / 0 0 100% 100%; }
+  .lights ul { list-style: none; display: flex; justify-content: space-around; padding: 0 2%; }
+  .lights li { width: 9px; height: 13px; border-radius: 50% 50% 45% 45%; margin-top: 10px; background: var(--gold); box-shadow: 0 0 10px 2px rgba(233,185,73,.55); animation: twinkle 2.4s ease-in-out infinite; }
+  .lights li:nth-child(3n+2) { background: var(--red); box-shadow: 0 0 10px 2px rgba(219,0,7,.4); animation-delay: .8s; }
+  .lights li:nth-child(3n) { background: #fff; border: 1px solid #e5d9c6; box-shadow: 0 0 10px 2px rgba(255,255,255,.9); animation-delay: 1.6s; }
+  .lights li:nth-child(odd) { margin-top: 14px; }
+  @keyframes twinkle { 50% { opacity: .45; } }
+  @media (prefers-reduced-motion: reduce) { .lights li { animation: none; } }
+
+  .hero { position: relative; background: radial-gradient(60% 70% at 85% 30%, rgba(233,185,73,.18), transparent 70%), radial-gradient(40% 45% at 10% 55%, rgba(219,0,7,.06), transparent 70%); }
+  .hero-media { position: relative; }
+  .hero-media::after { content: "Season's Greetings"; position: absolute; left: 18px; bottom: 18px; background: rgba(26,26,26,.82); color: var(--gold); font-weight: 700; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; padding: 8px 14px; border-radius: 999px; backdrop-filter: blur(4px); }
+  .join { background: radial-gradient(circle at 15% 20%, rgba(233,185,73,.35), transparent 40%), radial-gradient(circle at 85% 85%, rgba(255,255,255,.15), transparent 40%), var(--red); position: relative; overflow: hidden; }
+
+  footer { padding: 32px 0; border-top: 1px solid #eee; color: var(--muted); font-size: 14px; }
+  footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+</style>
+</head>
+<body>
+<div class="season-bar" role="note">
+  <strong>Season&apos;s Greetings</strong> &middot; Join us for our end-of-year festive meet-up. <a href="#festive">See details</a>
+</div>
+<header>
+  <nav class="wrap nav" aria-label="Main">
+    <a href="#top" class="logo"><span class="badge" aria-hidden="true">BFA</span>Best From Africa</a>
+    <ul>
+      <li><a href="#what">What we do</a></li>
+      <li><a href="#meet">When we meet</a></li>
+      <li><a href="#join">Join</a></li>
+    </ul>
+    <a href="#join" class="btn small">Join us</a>
+  </nav>
+</header>
+
+<div class="sparkles" aria-hidden="true"></div>
+<main id="top">
+  <div class="lights" aria-hidden="true"><ul><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li></ul></div>
+  <section class="hero" style="padding-top:28px">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">Grassroots football club</span><span class="eyebrow gold"><span class="star" aria-hidden="true"></span>Festive Season <span class="yr"></span></span>
+        <h1>Finding Africa&apos;s <span>next football stars</span> early.</h1>
+        <p class="lead">We discover young football talents from the grassroots across Africa at an early age, and help them grow on and off the pitch.</p>
+        <a href="#join" class="btn">Join the club &rarr;</a>
+      </div>
+      <div class="hero-media"><img class="hero-img" src="./img/hero.png" alt="Young African kids playing football on a dusty grassroots pitch at sunset" /></div>
+    </div>
+  </section>
+
+  <section id="what">
+    <div class="wrap">
+      <h2>What we do</h2>
+      <p class="sub">Talent is everywhere. Opportunity isn&apos;t. We go to the local pitches, schools and streets to find it.</p>
+      <div class="cards">
+        <article class="card">
+          <div class="num" aria-hidden="true">1</div>
+          <h3>Scout</h3>
+          <p>We visit grassroots games and communities to spot gifted young players.</p>
+        </article>
+        <article class="card">
+          <div class="num" aria-hidden="true">2</div>
+          <h3>Develop</h3>
+          <p>We support early training, discipline and teamwork in a fun, safe setting.</p>
+        </article>
+        <article class="card">
+          <div class="num" aria-hidden="true">3</div>
+          <h3>Connect</h3>
+          <p>We open doors to academies, coaches and pathways to the next level.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="meet" class="meet">
+    <div class="wrap meet-box">
+      <div>
+        <h2>When we meet</h2>
+        <p class="sub" style="margin-bottom:0">Players, parents, coaches and supporters come together once a month to train, play and share progress. Everyone is welcome.</p>
+      </div>
+      <div class="date-card">
+        <div class="label">Every month</div>
+        <div class="big">Last Saturday</div>
+        <div class="next" id="next-meet">Next meet-up: calculating&hellip;</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="festive" class="festive" style="padding-top:64px">
+    <div class="wrap">
+      <div class="festive-card">
+        <div>
+          <span class="tag"><span class="star" aria-hidden="true"></span>End-of-year celebration</span>
+          <h2>Celebrating a year of grassroots talent</h2>
+          <p>Our December meet-up is a festive celebration of every young player, parent, coach and supporter who made this year special. Come together with us to close the year and look ahead to new opportunities in <span class="ny"></span>.</p>
+          <span class="ribbon" id="festive-date">Last Saturday of December</span>
+        </div>
+        <ul class="festive-list">
+          <li><b>Festive friendly matches</b><span>Fun, mixed-age games for players of all levels.</span></li>
+          <li><b>Player recognition</b><span>Celebrating effort, growth and teamwork across the year.</span></li>
+          <li><b>Families welcome</b><span>Bring parents, siblings and friends to share the moment.</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="join">
+    <div class="wrap">
+      <div class="join">
+        <h2>Ready to join?</h2>
+        <p>Whether you&apos;re a young player, a parent, a coach or a fan of the beautiful game, there&apos;s a place for you at Best From Africa.</p>
+        <a href="https://example.com/join" class="btn light" target="_blank" rel="noopener">Sign up to join &rarr;</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>&copy; <span id="year"></span> Best From Africa</span>
+    <span>Wishing you a joyful festive season and a prosperous New Year.</span>
+  </div>
+</footer>
+
+<script>
+  function lastSaturday(year, month) {
+    const d = new Date(year, month + 1, 0);
+    d.setDate(d.getDate() - ((d.getDay() + 1) % 7));
+    return d;
+  }
+  const now = new Date();
+  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  let next = lastSaturday(now.getFullYear(), now.getMonth());
+  if (next < today) next = lastSaturday(now.getFullYear(), now.getMonth() + 1);
+  document.getElementById('next-meet').textContent =
+    'Next meet-up: ' + next.toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+  document.getElementById('year').textContent = now.getFullYear();
+  const festiveYear = now.getMonth() === 0 ? now.getFullYear() - 1 : now.getFullYear();
+  const dec = lastSaturday(festiveYear, 11);
+  document.getElementById('festive-date').textContent =
+    dec.toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+  document.querySelectorAll('.yr').forEach(el => el.textContent = festiveYear);
+  document.querySelectorAll('.ny').forEach(el => el.textContent = festiveYear + 1);
+</script>
+</body>
+</html>
